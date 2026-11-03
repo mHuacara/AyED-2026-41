@@ -8,12 +8,20 @@ namespace _0_Eternauta
 {
     class Program
     {
-        public void Main(string[] args)
+        public static void Main(string[] args)
         {
-            Refugio Refugio101 = new Refugio(1, 20, 12);
-            Refugio Refugio102 = new Refugio(2, 15, 10);
-            Refugio Refugio103 = new Refugio(3, 30, 25);
-
+            Refugio Refugio101 = new Refugio(101, 20, 12);
+            Refugio Refugio102 = new Refugio(102, 15, 10);
+            Refugio Refugio103 = new Refugio(103, 30, 25);
+            Console.WriteLine(" === SISTEMA DE REFUGIOS ===");
+            Refugio101.mostrarInformacion();
+            Refugio102.mostrarInformacion();
+            Refugio103.mostrarInformacion();
+            Console.WriteLine("=== SISTEMA DE REFUGIOS ===");
+            Console.WriteLine("Personas alojadas: " + (Refugio101.PersonasAlojadas() + Refugio102.PersonasAlojadas() + Refugio103.PersonasAlojadas()));
+            Console.WriteLine("Lugares disponibles :" + (Refugio101.CalcularDisponible() + Refugio102.CalcularDisponible() + Refugio103.CalcularDisponible()));
+            Console.WriteLine("Refugio de mayor capacidad: ");
+            Console.ReadKey();
         }
         class Refugio
         {
@@ -21,32 +29,39 @@ namespace _0_Eternauta
             private int capacidadMaxima;
             private int personasAlojadas;
 
-            //Constructor
+            //Constructor 
             public Refugio(int codigo_de_refugio, int capacidadMaxima, int personasAlojadas)
             {
                 this.codigo_de_refugio = codigo_de_refugio;
                 this.capacidadMaxima = capacidadMaxima;
                 this.personasAlojadas = personasAlojadas;
-            }
-        }
 
-        public void calcularDisponibles(int capacidadMaxima, int personasAlojadas)
-        {
-            capacidadMaxima -= personasAlojadas;
-        }
-        public void mostrarInformacion(int capacidadMaxima, int personasAlojadas)
-        {
-            int x = 1;
-            for (int i = 0; i < 3; i++)
+            }
+
+
+             public int CalcularDisponible()
             {
-                Console.WriteLine("Refugio " + x + " : ");
-                Console.WriteLine(capacidadMaxima);
-                Console.WriteLine(personasAlojadas);
-                x++;
+                int disponibles = capacidadMaxima - personasAlojadas;
+                return disponibles;
+               
+
+            }
+            public void mostrarInformacion()
+            {
+                 Console.WriteLine("Refugio: " + codigo_de_refugio);
+                 Console.WriteLine("Capacidad maxima: " + capacidadMaxima);
+                 Console.WriteLine("Personas alojadas: " + personasAlojadas);
+                Console.WriteLine("Asientos disponibles: " + (capacidadMaxima - personasAlojadas));
+
+            }
+            public int PersonasAlojadas()
+            {
+                return personasAlojadas;
             }
         }
     }
 }
+
 
     
 

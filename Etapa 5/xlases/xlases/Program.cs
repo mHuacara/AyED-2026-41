@@ -8,8 +8,50 @@ namespace xlases
 {
     class Program
     {
-        static void Main(string[] args)
+        public void Main(string[] args)
         {
+            Mate mateF = new Mate(200, 4, 10, "Madera", true, true);
+            Mate mateCuarzo = new Mate(100, 10, 16, "Ceremica", false, false);
+            Mate matinhoMetalico = new Mate(185, 15, 10, "Metal", false, false);
+            Mate mateRed = new Mate(250, 13, 15, "Vidrio", false, false);
+            //---------------------------
+
+
+        }
+    }
+    class Mate
+    {
+        //Atributos
+        private int capacidad;
+        private int radio;
+        private int alto;
+        private string material;
+        private bool estaLaqueado;
+        private bool tieneBombilla;
+        private int cant_de_agua = 0;
+        //Constructor
+        public Mate(int capacidad, int radio, int alto, string material, bool estaLaqueado, bool tieneBombilla)
+        {
+            this.capacidad = capacidad;
+            this.radio = radio;
+            this.alto = alto;
+            this.material = material;
+            this.estaLaqueado = estaLaqueado;
+            this.tieneBombilla = tieneBombilla;
+        }
+        //Metodos
+        public void Cebar()
+        {
+            cant_de_agua = capacidad;
+        }
+        public void Tomar(int cantidad)
+        {
+            cant_de_agua -= cantidad;
+            if (cant_de_agua < 0)
+            {
+                cant_de_agua = 0;
+            }
         }
     }
 }
+
