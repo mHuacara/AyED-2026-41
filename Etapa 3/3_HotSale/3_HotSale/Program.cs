@@ -16,6 +16,13 @@ namespace _3_HotSale
             Console.WriteLine("Te pediremos la lista de productos vendidos durante el Hot Sale");
             Console.Write("Cuantos productos se vendieron en el festival?: ");
             cantidad_de_productos = int.Parse(Console.ReadLine());
+            while(cantidad_de_productos<1)
+            {
+                Console.WriteLine("No puede ser 0 o menos la cantidad de productos vendidos");
+                Console.WriteLine("");
+                Console.Write("Cuantos productos se vendieron en el festival?: ");
+                cantidad_de_productos = int.Parse(Console.ReadLine());
+            }
 
             int[] precios = new int[cantidad_de_productos];
             for(int i=0; i<cantidad_de_productos; i++)

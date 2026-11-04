@@ -17,10 +17,22 @@ namespace _0_Eternauta
             Refugio101.mostrarInformacion();
             Refugio102.mostrarInformacion();
             Refugio103.mostrarInformacion();
-            Console.WriteLine("=== SISTEMA DE REFUGIOS ===");
+            Console.WriteLine(" === RESUMEN === ");
             Console.WriteLine("Personas alojadas: " + (Refugio101.PersonasAlojadas() + Refugio102.PersonasAlojadas() + Refugio103.PersonasAlojadas()));
-            Console.WriteLine("Lugares disponibles :" + (Refugio101.CalcularDisponible() + Refugio102.CalcularDisponible() + Refugio103.CalcularDisponible()));
-            Console.WriteLine("Refugio de mayor capacidad: ");
+            Console.WriteLine("Lugares disponibles : " + (Refugio101.CalcularDisponible() + Refugio102.CalcularDisponible() + Refugio103.CalcularDisponible()));
+            Console.Write("Refugio de mayor capacidad: ");
+            if (Refugio101.CapacidadMaxima() > Refugio102.CapacidadMaxima() && Refugio101.CapacidadMaxima() > Refugio103.CapacidadMaxima())
+            {
+                Console.WriteLine("Refugio 101");
+            }
+            if(Refugio102.CapacidadMaxima() > Refugio103.CapacidadMaxima() && Refugio102.CapacidadMaxima() > Refugio103.CapacidadMaxima())
+            {
+                Console.WriteLine("Refugio 102");
+            }
+            if(Refugio103.CapacidadMaxima()>Refugio101.CapacidadMaxima() && Refugio103.CapacidadMaxima() > Refugio102.CapacidadMaxima())
+            {
+                Console.WriteLine("Refugio 103");
+            }
             Console.ReadKey();
         }
         class Refugio
@@ -52,11 +64,16 @@ namespace _0_Eternauta
                  Console.WriteLine("Capacidad maxima: " + capacidadMaxima);
                  Console.WriteLine("Personas alojadas: " + personasAlojadas);
                 Console.WriteLine("Asientos disponibles: " + (capacidadMaxima - personasAlojadas));
+                Console.WriteLine(" ");
 
             }
             public int PersonasAlojadas()
             {
                 return personasAlojadas;
+            }
+            public int CapacidadMaxima()
+            {
+                return capacidadMaxima;
             }
         }
     }

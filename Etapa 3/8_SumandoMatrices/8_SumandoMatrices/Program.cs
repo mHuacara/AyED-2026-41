@@ -20,9 +20,9 @@ namespace _8_SumandoMatrices
             int[,] matriz = new int[n, m];
             int[,] matriz1 = new int[n, m];
             int[,] resultante = new int[n, m];
-            for(int i=0;i<n;n++)
+            for(int i=0;i<n;i++)
             {
-                for(int j=0;j<m;m++)
+                for(int j=0;j<m;j++)
                 {
                     matriz[i, j] = rand.Next(1, 100);
                     matriz1[i, j] = rand.Next(1, 100);

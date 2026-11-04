@@ -22,7 +22,7 @@ namespace _0_CargandoEdades
             }
             Console.WriteLine("");
             Console.WriteLine("Edades guardadas: ");
-            for (int i = 0; i < 6; i++)
+            for (int i = 0; i < 5; i++)
             {
                 Console.Write( "|"+edades[i] + "|");
             }

@@ -24,7 +24,7 @@ namespace _1_LaFiestaDeStitch
                 Console.WriteLine("Lilo dijo que la cantidad de invitados puede ser de 1 a 100, respeta lo dicho");
                 Console.WriteLine("");
                 Console.Write("Cuantos invitados estaran en la fiesta?: ");
-                comida_por_invitado = int.Parse(Console.ReadLine());
+                cantidad_de_invitados = int.Parse(Console.ReadLine());
                 Console.WriteLine(" ");
             }
             Console.WriteLine(" ");
@@ -34,7 +34,7 @@ namespace _1_LaFiestaDeStitch
 
                 Console.Write("Cuanta comida le daras al invitado numero "+numero+" : ");
                 cantidad_de_comida[i]= int.Parse(Console.ReadLine());
-                if(cantidad_de_comida[i]<1 || cantidad_de_comida[i]>=101)
+                while(cantidad_de_comida[i]<1 || cantidad_de_comida[i]>=101)
                 {
                     Console.WriteLine("");
                     Console.WriteLine("Recorda que Lilo dijo que lo minimo de comida para cada invitado es 1 y de maximo 100");

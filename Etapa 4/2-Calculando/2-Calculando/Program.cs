@@ -10,8 +10,21 @@ namespace _2_Calculando
     {
         static void Main(string[] args)
         {
-         calculadora(2, 8, 3);
-         Console.ReadKey();
+            int a;
+            int b;
+            int opcion;
+            Console.Write("Dime un numero entero: ");
+            a = int.Parse(Console.ReadLine());
+            Console.Write("Dime otro numero entero: ");
+            b = int.Parse(Console.ReadLine());
+            Console.WriteLine("");
+            Console.WriteLine("Que quieres q hagamos con tus numeros?: ");
+            Console.Write("1.Suma \n2.Resta \n3.Multiplicacion \n4.Division \nPreferencia: ");
+            Console.WriteLine("");
+            opcion = int.Parse(Console.ReadLine());
+            Console.Write("Resultado: ");
+            calculadora(opcion,a,b );
+            Console.ReadKey();
         }
         static int suma(int a,int b)
         {

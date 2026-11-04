@@ -16,15 +16,29 @@ namespace _2_VueltaAClases
             int num1 = 1;
             int aprobados = 0;
             int nota_total_tps = 0;
-            int nota_total_examenes = 0;
+            double nota_total_examenes = 0;
             double promedio_tps;
             double promedio_examenes;
         
             Console.WriteLine("Te preguntaremos sobre tu situacion escolar ");
             Console.Write("Cuantos trabajos practicos tienen en la materia que quieren saber?: ");
             cantidad_tps = int.Parse(Console.ReadLine());
+            while(cantidad_tps<1)
+            {
+                Console.WriteLine("Tienes que tener si o si al menos un tp");
+                Console.WriteLine(" ");
+                Console.Write("Cuantos trabajos practicos tienen en la materia que quieren saber?: ");
+                cantidad_tps = int.Parse(Console.ReadLine());
+            }
             Console.Write("Cuantos examenes tienen en la materia?: ");
             cantidad_examenes = int.Parse(Console.ReadLine());
+            while(cantidad_examenes<1)
+            {
+                Console.WriteLine("Tienes que tener al menos 1 examen");
+                Console.WriteLine(" ");
+                Console.Write("Cuantos examenes tienen en la materia?: ");
+                cantidad_examenes = int.Parse(Console.ReadLine());
+            }
             int[] nota_tps = new int[cantidad_tps];
             for(int i=0;i<cantidad_tps;i++)
             {
@@ -50,7 +64,7 @@ namespace _2_VueltaAClases
                 nota_total_examenes = nota_total_examenes + nota_examen[m];
             }
             promedio_tps = nota_total_tps / cantidad_tps;
-             promedio_examenes = nota_total_examenes / cantidad_examenes;
+            promedio_examenes = (nota_total_examenes / cantidad_examenes);
 
             for(int y=0; y <cantidad_tps;y++)
             {
@@ -67,7 +81,6 @@ namespace _2_VueltaAClases
             {
                 Console.Write("No podran aprobar");
             }
-
             Console.ReadKey();
         }
 
