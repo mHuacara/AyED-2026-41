@@ -48,7 +48,7 @@ namespace _5_Balatrito
         static string tipoDeMano(string[]mano)
         {
             int[] cantidad = new int[12];
-            for (int i = 0; i < 6; i++)
+            for (int i = 0; i < 5; i++)
             {
                 string carta= mano[i];
                 char rango = carta[0];
@@ -109,7 +109,7 @@ namespace _5_Balatrito
             int pares = 0;
             bool trio = false;
             bool poker = false;
-            for (int i = 0; i < 13; i++)
+            for (int i = 0; i < 12; i++)
             {
                 if (cantidad[i] == 2)
                 {
@@ -201,7 +201,7 @@ namespace _5_Balatrito
         }
         static double aplicarJokers(double puntaje, bool x2,bool mas_10)
         {
-
+            
         }
     }
 }
